@@ -9,6 +9,7 @@ This is a fully functional backend API for a room reservation system that enable
 ## ✨ Features
 
 ### 👨‍💼 Owner Capabilities
+
 - Create new rooms with details (name, price, capacity, status)
 - Update existing room information
 - Delete their own rooms
@@ -16,6 +17,7 @@ This is a fully functional backend API for a room reservation system that enable
 - Confirm bookings for their rooms
 
 ### 👤 Guest Capabilities
+
 - Browse and view available rooms
 - Filter rooms by price range and capacity
 - View available rooms for specific date ranges
@@ -24,6 +26,7 @@ This is a fully functional backend API for a room reservation system that enable
 - Cancel their bookings
 
 ### 🛡️ Admin Capabilities
+
 - View all users (owners and guests)
 - View all rooms across the platform
 - View all bookings
@@ -31,6 +34,7 @@ This is a fully functional backend API for a room reservation system that enable
 - Revenue reporting
 
 ### 🔒 System Features
+
 - **Role-Based Access Control:** OWNER, GUEST, ADMIN
 - **Booking Validation:** Prevents overlapping bookings
 - **Availability Check:** Shows only available rooms for selected dates
@@ -43,6 +47,7 @@ This is a fully functional backend API for a room reservation system that enable
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Node.js (v18+)
 - MySQL (v8+)
 - npm or yarn
@@ -78,6 +83,7 @@ Swagger docs at: **http://localhost:3000/api/docs**
 ### Entities
 
 **User**
+
 - id (UUID)
 - email (unique)
 - password (hashed)
@@ -86,6 +92,7 @@ Swagger docs at: **http://localhost:3000/api/docs**
 - createdAt, updatedAt
 
 **Room**
+
 - id (UUID)
 - name
 - description
@@ -96,6 +103,7 @@ Swagger docs at: **http://localhost:3000/api/docs**
 - createdAt, updatedAt
 
 **Booking**
+
 - id (UUID)
 - roomId (Foreign Key)
 - guestId (Foreign Key)
@@ -108,6 +116,7 @@ Swagger docs at: **http://localhost:3000/api/docs**
 ## 🔑 Authentication
 
 ### Register
+
 ```http
 POST /auth/register
 Content-Type: application/json
@@ -121,6 +130,7 @@ Content-Type: application/json
 ```
 
 ### Login
+
 ```http
 POST /auth/login
 Content-Type: application/json
@@ -132,6 +142,7 @@ Content-Type: application/json
 ```
 
 Returns JWT token to use in Authorization header:
+
 ```
 Authorization: Bearer <your_token>
 ```
@@ -141,6 +152,7 @@ Authorization: Bearer <your_token>
 ### Rooms
 
 **Create Room (Owner)**
+
 ```http
 POST /rooms
 Authorization: Bearer <owner_token>
@@ -155,6 +167,7 @@ Authorization: Bearer <owner_token>
 ```
 
 **Get All Rooms (Public)**
+
 ```http
 GET /rooms
 GET /rooms?minPrice=100&maxPrice=300
@@ -163,6 +176,7 @@ GET /rooms?checkIn=2024-12-10&checkOut=2024-12-15
 ```
 
 **Update Room (Owner)**
+
 ```http
 PATCH /rooms/:id
 Authorization: Bearer <owner_token>
@@ -173,6 +187,7 @@ Authorization: Bearer <owner_token>
 ```
 
 **Delete Room (Owner)**
+
 ```http
 DELETE /rooms/:id
 Authorization: Bearer <owner_token>
@@ -181,6 +196,7 @@ Authorization: Bearer <owner_token>
 ### Bookings
 
 **Create Booking (Guest)**
+
 ```http
 POST /bookings
 Authorization: Bearer <guest_token>
@@ -193,22 +209,27 @@ Authorization: Bearer <guest_token>
 ```
 
 **Get My Bookings**
+
 ```http
 GET /bookings
 Authorization: Bearer <token>
 ```
+
 Returns bookings filtered by role:
+
 - GUEST: Only their bookings
 - OWNER: Bookings for their rooms
 - ADMIN: All bookings
 
 **Cancel Booking**
+
 ```http
 PATCH /bookings/:id/cancel
 Authorization: Bearer <token>
 ```
 
 **Confirm Booking (Owner/Admin)**
+
 ```http
 PATCH /bookings/:id/confirm
 Authorization: Bearer <owner_or_admin_token>
@@ -217,30 +238,35 @@ Authorization: Bearer <owner_or_admin_token>
 ### Admin
 
 **Dashboard Statistics**
+
 ```http
 GET /admin/dashboard
 Authorization: Bearer <admin_token>
 ```
 
 **Get All Users**
+
 ```http
 GET /admin/users
 Authorization: Bearer <admin_token>
 ```
 
 **Get All Rooms**
+
 ```http
 GET /admin/rooms
 Authorization: Bearer <admin_token>
 ```
 
 **Get All Bookings**
+
 ```http
 GET /admin/bookings
 Authorization: Bearer <admin_token>
 ```
 
 **Revenue Report**
+
 ```http
 GET /admin/revenue
 Authorization: Bearer <admin_token>
@@ -250,11 +276,11 @@ Authorization: Bearer <admin_token>
 
 ### Test Credentials (After Seeding)
 
-| Role  | Email                  | Password    |
-|-------|------------------------|-------------|
-| Admin | admin@reservation.com  | password123 |
-| Owner | owner1@example.com     | password123 |
-| Guest | guest1@example.com     | password123 |
+| Role  | Email                 | Password    |
+| ----- | --------------------- | ----------- |
+| Admin | admin@reservation.com | password123 |
+| Owner | owner1@example.com    | password123 |
+| Guest | guest1@example.com    | password123 |
 
 ### Using Swagger UI
 
@@ -351,6 +377,7 @@ src/
 ### Database Connection Error
 
 Ensure MySQL is running and credentials in `.env` are correct:
+
 ```env
 DATABASE_URL="mysql://username:password@localhost:3306/room_reservation"
 ```
@@ -358,6 +385,7 @@ DATABASE_URL="mysql://username:password@localhost:3306/room_reservation"
 ### Port Already in Use
 
 Change port in `.env` file:
+
 ```env
 PORT=3001
 ```
@@ -365,6 +393,7 @@ PORT=3001
 ### Prisma Client Not Generated
 
 Run:
+
 ```bash
 npm run prisma:generate
 ```
@@ -389,7 +418,7 @@ npm run prisma:generate
 ✅ Booking status tracking  
 ✅ Admin dashboard with full oversight  
 ✅ Prisma ORM integration  
-✅ Swagger/Postman documentation  
+✅ Swagger/Postman documentation
 
 ## 📄 License
 
