@@ -1,0 +1,89 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  OWNER
+  GUEST
+  ADMIN
+}
+
+enum RoomStatus {
+  AVAILABLE
+  UNAVAILABLE
+  MAINTENANCE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  ownedRooms Room[]    @relation("RoomOwner")
+  bookings   Booking[] @relation("GuestBookings")
+
+  @@map("users")
+}
+
+model Room {
+  id          String     @id @default(uuid())
+  name        String
+  description String?    @db.Text
+  price       Decimal    @db.Decimal(10, 2)
+  capacity    Int
+  status      RoomStatus @default(AVAILABLE)
+  ownerId     String     @map("owner_id")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  // Relations
+  owner    User      @relation("RoomOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@index([ownerId])
+  @@index([price])
+  @@index([capacity])
+  @@index([status])
+  @@map("rooms")
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  roomId      String        @map("room_id")
+  guestId     String        @map("guest_id")
+  checkIn     DateTime      @map("check_in") @db.Date
+  checkOut    DateTime      @map("check_out") @db.Date
+  status      BookingStatus @default(PENDING)
+  totalPrice  Decimal       @map("total_price") @db.Decimal(10, 2)
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  room  Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  guest User @relation("GuestBookings", fields: [guestId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@index([guestId])
+  @@index([checkIn])
+  @@index([checkOut])
+  @@index([status])
+  @@map("bookings")
+}
